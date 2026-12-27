@@ -1,36 +1,33 @@
-/* Smiley Rehab v3: Pinned 3D Ribbon + Sculpted M2 Tokens (P3/F4/B4 DNA -> Modern Cinema) */
+/* Smiley Rehab v4: Living Atmospheric 3D World + Velorah Ocean-Navy Liquid-Glass Ending */
 :root {
-  /* Light Editorial Palette (approved visiting-card DNA) */
+  /* Day World Palette (matches her organic-wave card) */
   --bg-butter: #fcf0c1;
   --bg-cream: #fffbf0;
-  --bg-navy: #0e1a2e;
-  --ink-navy: #1a2b49;
-  --ink-cream: #fffbf0;
-  --ink-muted: #506073;
-  --ink-on-navy-muted: #c2d0e2;
-
-  /* Accents */
-  --teal: #127391;
-  --teal-bright: #49b3cf;
+  --ink-navy: #0c2135;
+  --ink-teal: #127391;
+  --ink-muted: #4b6175;
   --sun: #e08722;
   --sun-bright: #f5ba28;
   --coral: #cc5e58;
   --coral-dot: #dc6460;
-  --sage: #24665c;
 
-  /* Hairlines & Glass */
-  --line-dark: rgba(26, 43, 73, 0.16);
-  --line-coral: rgba(204, 94, 88, 0.55);
-  --line-light: rgba(255, 251, 240, 0.18);
-  --glass-bg: rgba(255, 251, 240, 0.08);
-  --glass-border: rgba(252, 240, 193, 0.28);
-  --drawer-bg: rgba(255, 251, 240, 0.96);
+  /* Velorah Ocean-Navy Finale Tokens (HSL) */
+  --background: 201 100% 13%;        /* #002b42 deep ocean navy */
+  --foreground: 0 0% 100%;
+  --muted-foreground: 240 4% 66%;    /* subtle muted contrast words */
+  --primary: 0 0% 100%;
+  --primary-foreground: 0 0% 4%;
+  --border: 0 0% 18%;
 
-  /* Fonts */
-  --font-display: "Fredoka", "Inter Tight", system-ui, sans-serif;
-  --font-tight: "Inter Tight", system-ui, sans-serif;
+  /* Typography */
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-brand: "Fredoka", "Inter", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* Motion */
+  /* Hairlines */
+  --line-dark: rgba(12, 33, 53, 0.16);
+  --line-coral: rgba(204, 94, 88, 0.6);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-flip: cubic-bezier(0.32, 0.72, 0, 1);
 }
