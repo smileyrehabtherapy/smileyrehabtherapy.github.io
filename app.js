@@ -472,17 +472,18 @@ const cards = SERVICES.map((svc, i) => {
   return { i, svc, geo, mat, mesh, rect: null, hover: 0, basePos: new THREE.Vector3() };
 });
 
-/* ---------- Responsive Resize & Frustum Helpers ---------- */
+/* ---------- Responsive Resize & Frustum Helpers (uses visualViewport/stage rect so Android toolbar collapse never leaves gaps!) ---------- */
 let W = 1, H = 1, asp = 1, cols = 3, rows = 2, tanH = 0.3153;
 function resize() {
-  W = window.innerWidth;
-  H = window.innerHeight;
+  const rect = stage.getBoundingClientRect();
+  W = Math.max(1, Math.round(rect.width || window.innerWidth));
+  H = Math.max(1, Math.round(rect.height || window.innerHeight));
   asp = W / H;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(W, H, false);
   camera.aspect = asp;
-  // Smooth FOV clamp on portrait phones so the 3D logo never fisheye-distorts
-  camera.fov = asp < 1.0 ? 52 : asp < 16 / 9 ? Math.atan(0.561 / asp) * 360 / Math.PI : 35;
+  // Smooth FOV clamp on portrait phones & tablets so the 3D logo stays balanced with zero fisheye
+  camera.fov = asp < 0.85 ? 50 : asp < 16 / 9 ? Math.atan(0.561 / asp) * 360 / Math.PI : 35;
   camera.updateProjectionMatrix();
   tanH = Math.tan(camera.fov * Math.PI / 360);
   cols = asp < 0.9 ? 2 : 3;
@@ -491,6 +492,7 @@ function resize() {
   pingUniforms.uResY.value = H;
 }
 window.addEventListener("resize", resize);
+if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
 resize();
 
 function gridSlot(i) {
@@ -526,7 +528,7 @@ const STOPS_X = [
   { p: 0.58, v: -0.25 },
   { p: 0.70, v: 0.0 },
   { p: 0.82, v: 0.0 },
-  { p: 1.00, v: -1.95 }, // Rests majestically behind the left glass panel in Twilight Finale (0 on mobile)
+  { p: 1.00, v: -2.05 }, // Rests grandly behind the left unboxed copy in Twilight Finale (0 on portrait!)
 ];
 const STOPS_Y = [
   { p: 0.00, v: -0.02 },
@@ -743,13 +745,22 @@ function poseCardPlanar(card, cx, cy, cz, w, h, yaw, curveAmt, opacity) {
 
 function renderScene(time, dt) {
   const pp = p;
-  const isMobile = W < 760;
-  const mobileScale = asp < 0.72 ? 0.56 : asp < 1.1 ? 0.78 : 1.0;
+  const isPortrait = asp < 0.92;
+  const isTabletPortrait = isPortrait && W >= 540;
+  // Balanced responsive scale across phone / portrait tablet / desktop (zero tiny shrunk globe on iPad/Android tablets!)
+  const mobileScale = asp < 0.58 ? 0.58 : asp < 0.92 ? 0.76 : asp < 1.15 ? 0.86 : 1.0;
 
   // Day -> Vibrant Sunset -> Coastal Twilight unified sky morph
   const uDark = ease(span(pp, 0.76, 0.87));
   skyUniforms.uTime.value = time;
   skyUniforms.uDark.value = uDark;
+  // Sync html/body/stage fallback background smoothly so even extreme OS overscroll never flashes wrong yellow!
+  const bgSync = uDark > 0.5 ? "#061829" : "#fcf0c1";
+  if (document.documentElement.style.backgroundColor !== bgSync) {
+    document.documentElement.style.backgroundColor = bgSync;
+    document.body.style.backgroundColor = bgSync;
+    stage.style.backgroundColor = bgSync;
+  }
 
   // Lighting smoothly shifts to luminous moonlit teal/amber rim in twilight finale!
   hemiLight.color.lerpColors(colDayHemiTop, colNightHemiTop, uDark);
@@ -806,13 +817,26 @@ function renderScene(time, dt) {
   const entryY = (1 - (1 - entryU) ** 3) * (0 - ENTRY_START_Y) + ENTRY_START_Y;
 
   // Continuous Ascend-style damped following of the M2 Logo-Planet!
-  const sideScale = isMobile ? 0.0 : clamp(W / 1200, 0.48, 1.0);
+  const sideScale = isPortrait ? 0.0 : clamp(W / 1200, 0.48, 1.0);
   const tx = sample(STOPS_X, pp) * sideScale;
-  const mobGridLift = isMobile && pp > 0.62 && pp < 0.80 ? -0.18 : 0;
-  const mobEndLift = isMobile && pp > 0.82 ? 2.52 : 0;
-  const ty = sample(STOPS_Y, pp) + mobGridLift + mobEndLift;
-  const mobEndShrink = isMobile && pp > 0.84 ? mix(1.0, 0.58, span(pp, 0.84, 0.94)) : 1.0;
-  const ts = sample(STOPS_S, pp) * mobileScale * mobEndShrink;
+  const mobGridLift = isPortrait && pp > 0.62 && pp < 0.80 ? (isTabletPortrait ? -0.35 : -0.18) : 0;
+  // Anchor portrait finale M2 crest cleanly in the open twilight space right ABOVE the ending content (zero dead void!)
+  const endElCopy = document.querySelector(".end-copy");
+  let portraitEndY = isTabletPortrait ? 1.85 : 2.38;
+  if (isPortrait && endElCopy) {
+    const cr = endElCopy.getBoundingClientRect();
+    if (cr.top > 90 && cr.height > 80) {
+      const headerBot = 58;
+      const targetPxY = (headerBot + cr.top) * 0.5;
+      const vhWorld = 2 * CAM_Z * tanH;
+      portraitEndY = (0.5 - targetPxY / H) * vhWorld;
+    }
+  }
+  const baseY = sample(STOPS_Y, pp);
+  const endBlend = isPortrait ? ease(span(pp, 0.82, 0.92)) : 0;
+  const ty = mix(baseY + mobGridLift, portraitEndY, endBlend);
+  const portEndScale = isPortrait ? mix(1.0, isTabletPortrait ? 0.86 : 0.62, span(pp, 0.84, 0.94)) : 1.0;
+  const ts = sample(STOPS_S, pp) * mobileScale * portEndScale;
   const damp = prefersReduced ? 1 : Math.min(1, dt * 6.5);
   curX += (tx - curX) * damp;
   curY += (ty - curY) * damp;
@@ -869,9 +893,9 @@ function renderScene(time, dt) {
   const orbitIn = out(span(pp, 0.15, 0.25));
   const gridIn = ease(span(pp, 0.61, 0.71));
   const gridLeave = ease(span(pp, 0.75, 0.80));
-  const rx = isMobile ? 1.42 : 2.95;
-  const rz = isMobile ? 1.85 : 2.35;
-  const orbitCardW = isMobile ? 1.38 : 2.02;
+  const rx = asp < 0.58 ? 1.44 : isPortrait ? 2.08 : 2.95;
+  const rz = asp < 0.58 ? 1.85 : isPortrait ? 2.05 : 2.35;
+  const orbitCardW = asp < 0.58 ? 1.44 : isPortrait ? 1.82 : 2.02;
   const orbitCardH = orbitCardW / (CARD_W / CARD_H);
 
   cards.forEach((c) => {
@@ -890,7 +914,7 @@ function renderScene(time, dt) {
     const sn = Math.sin(theta);
 
     const orbX = curX + sn * rx * (0.35 + 0.65 * orbitIn);
-    const orbY = curY - (isMobile ? 0.62 : 0.68) - cs * 0.36;
+    const orbY = curY - (isPortrait ? 0.68 : 0.68) - cs * 0.36;
     const orbZ = cs * rz * orbitIn;
     const orbScale = mix(0.74, 1.06, (cs + 1) * 0.5) * orbitIn;
     const orbYaw = -sn * 0.42;
