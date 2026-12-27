@@ -1,0 +1,21 @@
+{
+  "name": "Smiley Rehab",
+  "short_name": "Smiley Rehab",
+  "description": "Occupational Therapy, Speech & Language Therapy, Special Education, Behavioural Therapy & ABA, Early Intervention, and Adult & Geriatric Rehabilitation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFBF0",
+  "theme_color": "#FCF0C1",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

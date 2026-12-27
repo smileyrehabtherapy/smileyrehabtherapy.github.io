@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smiley Rehab — Care in Motion | Panchkula &amp; Chandigarh</title>
+  <meta name="description" content="Smiley Rehab offers Occupational Therapy, Speech &amp; Language Therapy, Special Education, Behavioural Therapy &amp; ABA, Early Intervention, and Adult &amp; Geriatric Rehabilitation in Panchkula and Chandigarh." />
+  <link rel="canonical" href="https://smileyrehabtherapy.github.io/" />
+  <meta name="theme-color" content="#FCF0C1" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Smiley Rehab" />
+  <meta property="og:title" content="Smiley Rehab: Therapy &amp; Rehabilitation in Panchkula &amp; Chandigarh" />
+  <meta property="og:description" content="Occupational Therapy, Speech &amp; Language Therapy, Special Education, Behavioural Therapy &amp; ABA, Early Intervention, and Adult &amp; Geriatric Rehabilitation." />
+  <meta property="og:url" content="https://smileyrehabtherapy.github.io/" />
+  <meta property="og:image" content="https://smileyrehabtherapy.github.io/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.min.js"
+    }
+  }
+  </script>
+
+  <!-- Structured data: email-only public contact (zero phone numbers) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "Smiley Rehab",
+    "url": "https://smileyrehabtherapy.github.io/",
+    "email": "SmileyRehabtherapy@gmail.com",
+    "logo": "https://smileyrehabtherapy.github.io/assets/logo-m2.svg",
+    "image": "https://smileyrehabtherapy.github.io/assets/og-preview.png",
+    "areaServed": [
+      { "@type": "City", "name": "Panchkula" },
+      { "@type": "City", "name": "Chandigarh" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="track">
+    <main class="stage" id="stage">
+      <div id="glow" aria-hidden="true"></div>
+      <div id="navy-veil" aria-hidden="true"></div>
+      <div id="cross" aria-hidden="true"><i>+</i></div>
+      <div id="rule" aria-hidden="true"></div>
+
+      <!-- Kinetic Split Headlines -->
+      <div class="hl-wrap" aria-hidden="true">
+        <div class="hl" id="hero-l1">SMILEY</div>
+        <div class="hl" id="hero-l2">REHAB</div>
+        <div class="hl" id="mid-l1"><span>CARE IN</span></div>
+        <div class="hl" id="mid-l2"><span>MOTION</span></div>
+      </div>
+
+      <div id="grid-head">
+        <h2>Six disciplines, one calm space</h2>
+        <p>Click any card to read more &amp; enquire</p>
+      </div>
+
+      <!-- Single Full-Screen WebGL Stage (3D M2 Ceramic Sculpture + Curved 6-Card Ribbon + Landing Grid) -->
+      <canvas id="gl" aria-label="Interactive 3D Smiley Rehab sculpture and therapy disciplines ribbon"></canvas>
+
+      <!-- Minimal Editorial Header HUD -->
+      <header class="top">
+        <a class="logo" href="#top" aria-label="Smiley Rehab">
+          <svg class="logo-m2" viewBox="0 0 200 150" aria-hidden="true">
+            <path d="M 67 68 A 33 33 0 0 1 133 68" fill="none" stroke="#E08722" stroke-width="11" stroke-linecap="round"/>
+            <path class="m2-main-stroke" d="M 24 88 C 56 130, 128 130, 162 72" fill="none" stroke="#1A2B49" stroke-width="12" stroke-linecap="round"/>
+            <path class="m2-base-stroke" d="M 52 122 C 80 140, 122 140, 148 122" fill="none" stroke="#127391" stroke-width="8.5" stroke-linecap="round"/>
+            <circle cx="170" cy="54" r="10.5" fill="#DC6460"/>
+          </svg>
+          Smiley <span>Rehab</span>
+        </a>
+        <div id="pager" aria-label="Jump to section">
+          <button type="button" class="is-active" title="Intro">01</button>
+          <button type="button" title="3D Ribbon">02</button>
+          <button type="button" title="All Services">03</button>
+          <button type="button" title="Specialists &amp; Contact">04</button>
+        </div>
+        <nav class="acts">
+          <a href="mailto:SmileyRehabtherapy@gmail.com"><i></i>ENQUIRE</a>
+        </nav>
+      </header>
+
+      <div id="hint">Drag logo to spin &nbsp;·&nbsp; Scroll to explore</div>
+
+      <!-- Beat 3: Deep Midnight Navy Frosted-Glass Specialist Finale (Email Only — Zero Phone Numbers) -->
+      <section id="finale" aria-label="Specialists and contact">
+        <span class="fin-tag">Panchkula &amp; Chandigarh</span>
+        <h2 class="fin-title">Begin a calm conversation.</h2>
+
+        <div class="team-fan">
+          <article class="glass-card">
+            <span class="gc-role">Occupational Therapist</span>
+            <h3 class="gc-name">Dr. Bharti</h3>
+            <p class="gc-desc">Grip, handwriting, sensory comfort, coordination, and adult or geriatric rehab.</p>
+          </article>
+
+          <article class="glass-card">
+            <span class="gc-role">Speech Therapist</span>
+            <h3 class="gc-name">Sonakshi</h3>
+            <p class="gc-desc">Speech clarity, early words, listening, social communication, and recovery.</p>
+          </article>
+
+          <article class="glass-card">
+            <span class="gc-role">Special Educator</span>
+            <h3 class="gc-name">Yashika Kalra</h3>
+            <p class="gc-desc">Individual reading, writing, attention, and school-readiness learning plans.</p>
+          </article>
+        </div>
+
+        <div class="fin-actions">
+          <a class="btn-pill btn-butter" href="mailto:SmileyRehabtherapy@gmail.com">Email SmileyRehabtherapy@gmail.com</a>
+          <button class="btn-pill btn-ghost" type="button" id="copy-email-btn">Copy email</button>
+        </div>
+        <p class="fin-note" id="fin-note">Panchkula &amp; Chandigarh · Enquiries by email</p>
+      </section>
+
+      <!-- Bottom Editorial HUD -->
+      <footer class="bot">
+        <p>Occupational therapy, speech &amp; language, special education, ABA, early intervention, and rehabilitation.</p>
+        <div class="mid">OT<s>/</s>SPEECH<s>/</s>SPECIAL ED<s>/</s>ABA<s>/</s>REHAB</div>
+        <button type="button" class="r" id="bot-cta">SCROLL TO EXPLORE</button>
+      </footer>
+
+      <div id="progress-bar" aria-hidden="true"></div>
+    </main>
+  </div>
+
+  <!-- Floating cursor pill when hovering a grid card -->
+  <div id="hover-pill" aria-hidden="true"></div>
+
+  <!-- Service Detail Modal / Drawer -->
+  <div id="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="dw-title">
+    <div class="drawer">
+      <div class="drawer-top">
+        <span class="drawer-num" id="dw-num">01 / 06</span>
+        <button class="drawer-close" type="button" id="dw-close">Close</button>
+      </div>
+      <h3 id="dw-title">Service</h3>
+      <p id="dw-body"></p>
+      <div class="drawer-lead" id="dw-lead"></div>
+      <div class="drawer-actions">
+        <a class="btn-pill btn-navy" id="dw-mail" href="mailto:SmileyRehabtherapy@gmail.com">Enquire by email</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
