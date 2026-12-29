@@ -654,6 +654,158 @@ body { min-height: 100vh; }
   border-radius: 999px;
 }
 
+/* Enquire Contact Modal (Email + Direct WhatsApp Specialists) */
+#enquire-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 38, 58, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+  z-index: 50;
+}
+#enquire-backdrop.is-open { opacity: 1; pointer-events: auto; }
+.enq-modal {
+  width: min(460px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--bg-cream);
+  border-radius: 24px;
+  padding: 24px 24px 22px;
+  box-shadow: 0 30px 72px rgba(18, 38, 58, 0.24);
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.34s var(--ease-out-silk);
+}
+#enquire-backdrop.is-open .enq-modal { transform: translateY(0) scale(1); }
+.enq-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.enq-head h3 {
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--ink-navy);
+}
+.enq-head h3 em { font-style: italic; font-weight: 500; color: var(--ink-teal); }
+.enq-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+.enq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.enq-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(18, 38, 58, 0.10);
+  text-decoration: none;
+  color: var(--ink-navy);
+  transition: transform 0.24s var(--ease-out-silk), border-color 0.2s ease, background-color 0.2s ease;
+}
+.enq-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 162, 90, 0.48);
+  background: #f5fbf7;
+}
+.enq-wa-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e9f6ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.enq-wa-dot svg { width: 22px; height: 22px; display: block; }
+.enq-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.enq-role {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-teal);
+}
+.enq-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink-navy);
+}
+.enq-num {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+.enq-go {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #1d6d43;
+  background: #e9f6ee;
+  padding: 6px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.enq-email-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(204, 94, 88, 0.25);
+}
+.enq-email-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--coral);
+  margin-bottom: 5px;
+}
+.enq-email-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.enq-email-link {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-navy);
+  text-decoration: none;
+  word-break: break-all;
+}
+.enq-email-link:hover { color: var(--ink-teal); text-decoration: underline; }
+.enq-copied {
+  min-height: 16px;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #1d6d43;
+}
+
 /* Portrait Tablet (e.g. 800×1280) */
 @media (max-width: 960px) and (max-aspect-ratio: 9/10) {
   #stop-ui { flex-direction: column; gap: 12px; }
@@ -707,6 +859,14 @@ body { min-height: 100vh; }
   .loc-note, .scroll-hint { display: none; }
   .rail { overflow-x: auto; max-width: 96vw; gap: 2px; padding: 4px 6px; }
   .rail button { padding: 5px 8px; font-size: 10.5px; }
+  .enq-modal { padding: 20px 16px 18px; }
+  .enq-item { padding: 10px 10px; gap: 10px; }
+  .enq-wa-dot { width: 32px; height: 32px; }
+  .enq-wa-dot svg { width: 18px; height: 18px; }
+  .enq-name { font-size: 16px; white-space: nowrap; }
+  .enq-role { font-size: 10.5px; white-space: nowrap; }
+  .enq-num { font-size: 11px; white-space: nowrap; }
+  .enq-go { padding: 5px 9px; font-size: 10.5px; }
 }
 
 /* Accessibility: static-first graceful fallback for prefers-reduced-motion */

@@ -81,7 +81,7 @@
         <div class="top-links">
           <button type="button" class="hud-pill hud-pill-hide-sm" id="sound-btn" aria-pressed="false">Sound off</button>
           <button type="button" class="hud-pill hud-pill-hide-sm" id="jump-card-btn">Visiting card</button>
-          <a class="hud-cta" href="mailto:SmileyRehabtherapy@gmail.com">Enquire</a>
+          <a class="hud-cta" href="mailto:SmileyRehabtherapy@gmail.com" id="enquire-btn">Enquire</a>
         </div>
       </header>
 
@@ -91,7 +91,7 @@
         <p class="hero-sub">Scroll gently through our six therapy rooms — from a toddler's first clear word to a grandfather's steady step.</p>
         <div class="hero-actions">
           <button type="button" class="btn-explore" id="hero-start-btn">Explore therapies</button>
-          <a class="hud-pill" href="mailto:SmileyRehabtherapy@gmail.com">Write to us</a>
+          <button type="button" class="hud-pill" id="hero-write-btn">Write to us</button>
         </div>
       </section>
 
@@ -125,10 +125,10 @@
             <span class="team-chip">Yashika Kalra <span>· Special Ed</span></span>
           </div>
           <div class="finale-actions">
-            <a class="btn-explore" href="mailto:SmileyRehabtherapy@gmail.com">Begin a Conversation</a>
+            <button type="button" class="btn-explore" id="finale-enquire-btn">Begin a Conversation</button>
             <button type="button" class="hud-pill" id="copy-email-btn">Copy email</button>
           </div>
-          <p class="finale-note" id="finale-note">SmileyRehabtherapy@gmail.com · Enquiries by email only</p>
+          <p class="finale-note" id="finale-note">SmileyRehabtherapy@gmail.com · WhatsApp &amp; email</p>
         </div>
 
         <div class="card-col">
@@ -176,6 +176,66 @@
       <div class="drawer-lead" id="dw-lead"></div>
       <div class="drawer-disc">Common signs families notice — not a medical diagnosis.</div>
       <a class="btn-navy-solid" id="dw-mail" href="mailto:SmileyRehabtherapy@gmail.com">Enquire by email</a>
+    </div>
+  </div>
+
+  <!-- Enquire Contact Modal (Email + Direct WhatsApp Links for Bharti, Sonakshi Singh & Yashika Kalra) -->
+  <div id="enquire-backdrop" role="dialog" aria-modal="true" aria-labelledby="enq-title">
+    <div class="enq-modal">
+      <div class="enq-head">
+        <div>
+          <h3 id="enq-title">Start a <em>conversation</em></h3>
+          <p class="enq-sub">Tap a specialist below to chat on WhatsApp, or write to us by email.</p>
+        </div>
+        <button type="button" class="drawer-close" id="enq-close">Close</button>
+      </div>
+
+      <div class="enq-list">
+        <a class="enq-item" href="https://wa.me/918178886709?text=Hello%20Bharti%2C%20I%20would%20like%20to%20enquire%20about%20Occupational%20Therapy%20at%20Smiley%20Rehab." target="_blank" rel="noopener noreferrer">
+          <span class="enq-wa-dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3.2a8.6 8.6 0 0 0-7.45 12.92L3.3 20.7l4.72-1.22A8.6 8.6 0 1 0 12 3.2Z" fill="#25A25A"/><path d="M9.3 8.85c-.23.12-.55.55-.55 1.15 0 1.05.88 2.4 2.15 3.48 1.28 1.1 2.7 1.68 3.6 1.62.6-.05.95-.38 1.08-.68.12-.27-.12-.48-.38-.64l-1.12-.54c-.24-.12-.48-.05-.65.17l-.42.5c-.15.17-.36.2-.57.1a6.6 6.6 0 0 1-2.32-2.02c-.12-.19-.1-.4.05-.56l.42-.43c.17-.17.2-.43.1-.65l-.52-1.06c-.12-.27-.43-.46-.87-.44Z" fill="#FFFFFF"/></svg>
+          </span>
+          <span class="enq-info">
+            <span class="enq-role">Occupational Therapist</span>
+            <span class="enq-name">Bharti</span>
+            <span class="enq-num">+91 81788 86709</span>
+          </span>
+          <span class="enq-go">WhatsApp →</span>
+        </a>
+
+        <a class="enq-item" href="https://wa.me/919569807779?text=Hello%20Sonakshi%20Singh%2C%20I%20would%20like%20to%20enquire%20about%20Speech%20%26%20Language%20Therapy%20at%20Smiley%20Rehab." target="_blank" rel="noopener noreferrer">
+          <span class="enq-wa-dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3.2a8.6 8.6 0 0 0-7.45 12.92L3.3 20.7l4.72-1.22A8.6 8.6 0 1 0 12 3.2Z" fill="#25A25A"/><path d="M9.3 8.85c-.23.12-.55.55-.55 1.15 0 1.05.88 2.4 2.15 3.48 1.28 1.1 2.7 1.68 3.6 1.62.6-.05.95-.38 1.08-.68.12-.27-.12-.48-.38-.64l-1.12-.54c-.24-.12-.48-.05-.65.17l-.42.5c-.15.17-.36.2-.57.1a6.6 6.6 0 0 1-2.32-2.02c-.12-.19-.1-.4.05-.56l.42-.43c.17-.17.2-.43.1-.65l-.52-1.06c-.12-.27-.43-.46-.87-.44Z" fill="#FFFFFF"/></svg>
+          </span>
+          <span class="enq-info">
+            <span class="enq-role">Speech Therapist</span>
+            <span class="enq-name">Sonakshi Singh</span>
+            <span class="enq-num">+91 95698 07779</span>
+          </span>
+          <span class="enq-go">WhatsApp →</span>
+        </a>
+
+        <a class="enq-item" href="https://wa.me/918930367244?text=Hello%20Yashika%20Kalra%2C%20I%20would%20like%20to%20enquire%20about%20Special%20Education%20%26%20Learning%20Support%20at%20Smiley%20Rehab." target="_blank" rel="noopener noreferrer">
+          <span class="enq-wa-dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3.2a8.6 8.6 0 0 0-7.45 12.92L3.3 20.7l4.72-1.22A8.6 8.6 0 1 0 12 3.2Z" fill="#25A25A"/><path d="M9.3 8.85c-.23.12-.55.55-.55 1.15 0 1.05.88 2.4 2.15 3.48 1.28 1.1 2.7 1.68 3.6 1.62.6-.05.95-.38 1.08-.68.12-.27-.12-.48-.38-.64l-1.12-.54c-.24-.12-.48-.05-.65.17l-.42.5c-.15.17-.36.2-.57.1a6.6 6.6 0 0 1-2.32-2.02c-.12-.19-.1-.4.05-.56l.42-.43c.17-.17.2-.43.1-.65l-.52-1.06c-.12-.27-.43-.46-.87-.44Z" fill="#FFFFFF"/></svg>
+          </span>
+          <span class="enq-info">
+            <span class="enq-role">Special Educator</span>
+            <span class="enq-name">Yashika Kalra</span>
+            <span class="enq-num">+91 89303 67244</span>
+          </span>
+          <span class="enq-go">WhatsApp →</span>
+        </a>
+      </div>
+
+      <div class="enq-email-box">
+        <div class="enq-email-label">Clinic Email</div>
+        <div class="enq-email-row">
+          <a class="enq-email-link" href="mailto:SmileyRehabtherapy@gmail.com">SmileyRehabtherapy@gmail.com</a>
+          <button type="button" class="hud-pill" id="enq-copy-btn" style="padding:6px 12px;font-size:11.5px;">Copy</button>
+        </div>
+        <div class="enq-copied" id="enq-copied" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 

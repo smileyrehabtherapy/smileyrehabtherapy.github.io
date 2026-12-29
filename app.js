@@ -572,7 +572,31 @@ $("copy-email-btn").addEventListener("click", async () => {
   } catch (_e) {
     note.textContent = EMAIL;
   }
-  setTimeout(() => { note.textContent = `${EMAIL} · Enquiries by email only`; }, 2600);
+  setTimeout(() => { note.textContent = `${EMAIL} · WhatsApp & email`; }, 2600);
+});
+
+// Enquire Contact Modal (Email + Direct WhatsApp Links)
+const enqBackdrop = $("enquire-backdrop");
+function openEnquire(e) {
+  if (e) e.preventDefault();
+  closeDrawer();
+  enqBackdrop.classList.add("is-open");
+}
+function closeEnquire() { enqBackdrop.classList.remove("is-open"); }
+$("enquire-btn").addEventListener("click", openEnquire);
+$("hero-write-btn").addEventListener("click", openEnquire);
+$("finale-enquire-btn").addEventListener("click", openEnquire);
+$("enq-close").addEventListener("click", closeEnquire);
+enqBackdrop.addEventListener("click", (e) => { if (e.target === enqBackdrop) closeEnquire(); });
+$("enq-copy-btn").addEventListener("click", async () => {
+  const status = $("enq-copied");
+  try {
+    await navigator.clipboard.writeText(EMAIL);
+    status.textContent = `Copied ${EMAIL}`;
+  } catch (_e) {
+    status.textContent = EMAIL;
+  }
+  setTimeout(() => { status.textContent = ""; }, 2400);
 });
 
 // Service detail drawer
@@ -591,7 +615,9 @@ function openDrawer(st) {
 function closeDrawer() { dwBackdrop.classList.remove("is-open"); }
 $("dw-close").addEventListener("click", closeDrawer);
 dwBackdrop.addEventListener("click", (e) => { if (e.target === dwBackdrop) closeDrawer(); });
-window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { closeDrawer(); closeEnquire(); }
+});
 
 /* ---------- Deterministic Scroll Seek + Smooth Animation Loop ---------- */
 let seekLocked = false;
