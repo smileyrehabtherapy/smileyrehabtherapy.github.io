@@ -1,7 +1,6 @@
 // Smiley Rehab v2 — Seamless Scroll-Driven 3D Diorama Journey
 // Powered by `aa-animation-skill` v6.9.0 (`StageCore` deterministic math, nudgeCurve,
-// seeded PRNG, logZoom) + Three.js WebGL sunlight dust motes + self-drawing SVG ribbon path.
-import * as THREE from "three";
+// seeded PRNG, logZoom) + lightweight 2D parallax atmosphere canvas + self-drawing SVG ribbon path.
 
 const SC = window.StageCore;
 const EMAIL = "SmileyRehabtherapy@gmail.com";
@@ -159,7 +158,8 @@ STOPS.forEach((st, idx) => {
   img.className = "dio-img";
   img.src = st.img;
   img.alt = st.alt;
-  img.loading = idx <= 2 ? "eager" : "lazy";
+  img.loading = idx === 0 ? "eager" : "lazy";
+  if (idx === 0) img.fetchPriority = "high";
   img.decoding = "async";
   tilt.appendChild(img);
   el.appendChild(tilt);
@@ -223,97 +223,64 @@ function layoutWorld() {
 }
 layoutWorld();
 
-/* ---------- Three.js WebGL Sunlight Dust Motes (aa-animation-skill seeded PRNG) ---------- */
+/* ---------- Ultra-Lightweight 2D Sunlight Dust Motes (replaces 1.02 MB Three.js bundle) ---------- */
 let atmos = null;
 function initAtmos() {
   if (prefersReduced) return;
-  try {
-    const canvas = $("gl-atmos");
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 100);
-    camera.position.z = 14;
+  const canvas = $("gl-atmos");
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
 
-    const rng = SC.mulberry32(20261229);
-    const count = 95;
-    const pos = new Float32Array(count * 3);
-    const phase = new Float32Array(count);
-    const col = new Float32Array(count * 3);
-    const palette = [
-      new THREE.Color("#E08722"),
-      new THREE.Color("#127391"),
-      new THREE.Color("#E99A8D"),
-      new THREE.Color("#F2CF84"),
-    ];
-    for (let i = 0; i < count; i++) {
-      pos[i * 3 + 0] = (rng() - 0.5) * 34;
-      pos[i * 3 + 1] = (rng() - 0.5) * 18;
-      pos[i * 3 + 2] = (rng() - 0.5) * 10;
-      phase[i] = rng() * Math.PI * 2;
-      const c = palette[Math.floor(rng() * palette.length)];
-      col[i * 3 + 0] = c.r;
-      col[i * 3 + 1] = c.g;
-      col[i * 3 + 2] = c.b;
-    }
+  const rng = SC.mulberry32(20261229);
+  const colors = [
+    [224, 135, 34],
+    [18, 115, 145],
+    [233, 154, 141],
+    [242, 207, 132],
+  ];
+  const motes = Array.from({ length: 72 }, () => ({
+    x: rng(),
+    y: rng(),
+    z: 0.35 + rng() * 0.95,
+    r: 1.6 + rng() * 3.8,
+    phase: rng() * Math.PI * 2,
+    rgb: colors[Math.floor(rng() * colors.length)],
+  }));
 
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute("aPhase", new THREE.BufferAttribute(phase, 1));
-    geo.setAttribute("aCol", new THREE.BufferAttribute(col, 3));
+  let w = 1, h = 1;
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener("resize", resize);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
 
-    const mat = new THREE.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      uniforms: { uTime: { value: 0 }, uScroll: { value: 0 }, uPointer: { value: new THREE.Vector2() } },
-      vertexShader: `
-        attribute float aPhase;
-        attribute vec3 aCol;
-        uniform float uTime, uScroll;
-        uniform vec2 uPointer;
-        varying vec3 vCol;
-        varying float vAlpha;
-        void main() {
-          vCol = aCol;
-          vec3 p = position;
-          p.x = mod(p.x - uScroll * 28.0 + uPointer.x * 1.4 + 17.0, 34.0) - 17.0;
-          p.y += sin(uTime * 0.45 + aPhase) * 0.42 + uPointer.y * 0.65;
-          vAlpha = 0.20 + 0.16 * sin(uTime * 0.9 + aPhase * 2.0);
-          vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          gl_PointSize = clamp((135.0 / -mv.z), 4.0, 14.0);
-          gl_Position = projectionMatrix * mv;
-        }
-      `,
-      fragmentShader: `
-        varying vec3 vCol;
-        varying float vAlpha;
-        void main() {
-          float d = length(gl_PointCoord - vec2(0.5));
-          float a = smoothstep(0.5, 0.08, d) * vAlpha;
-          if (a < 0.01) discard;
-          gl_FragColor = vec4(vCol, a);
-        }
-      `,
-    });
-
-    const pts = new THREE.Points(geo, mat);
-    scene.add(pts);
-
-    const resize = () => {
-      const w = window.innerWidth;
-      const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / Math.max(1, h);
-      camera.updateProjectionMatrix();
-    };
-    resize();
-    window.addEventListener("resize", resize);
-    if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
-
-    atmos = { renderer, scene, camera, mat, resize };
-  } catch (_e) {
-    atmos = null;
-  }
+  atmos = {
+    draw(timeSec, p, px, py) {
+      ctx.clearRect(0, 0, w, h);
+      for (const m of motes) {
+        const sx = (((m.x - p * 1.15 * m.z - px * 0.028 * m.z) % 1) + 1) % 1;
+        const sy = m.y + Math.sin(timeSec * 0.48 + m.phase) * 0.018 * m.z - py * 0.022 * m.z;
+        const alpha = (0.16 + 0.14 * Math.sin(timeSec * 0.92 + m.phase * 2.0)) * m.z;
+        const x = sx * w;
+        const y = sy * h;
+        const rad = m.r * (0.7 + 0.45 * m.z);
+        const [r, g, b] = m.rgb;
+        const grad = ctx.createRadialGradient(x, y, 0, x, y, rad * 2.2);
+        grad.addColorStop(0, `rgba(${r},${g},${b},${alpha.toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, y, rad * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    },
+  };
 }
 initAtmos();
 
@@ -512,13 +479,8 @@ function renderState(p, timeSec = 0) {
   }
   nextBtn.textContent = activeIdx >= STOPS.length - 1 ? "Back to top ↑" : "Next room →";
 
-  // WebGL dust motes sync
-  if (atmos) {
-    atmos.mat.uniforms.uTime.value = timeSec;
-    atmos.mat.uniforms.uScroll.value = p;
-    atmos.mat.uniforms.uPointer.value.set(smPtrX, smPtrY);
-    atmos.renderer.render(atmos.scene, atmos.camera);
-  }
+  // Parallax sunlight dust motes sync
+  if (atmos) atmos.draw(timeSec, p, smPtrX, smPtrY);
 }
 
 /* ---------- Navigation & Interactions ---------- */
@@ -639,6 +601,16 @@ window.addEventListener("resize", () => {
 // Initialize Stop 0 immediately (Frame 0 is the poster!)
 railBtns[0].classList.add("is-active");
 renderState(0, 0);
+
+// Quietly warm up remaining diorama WebPs after first paint so scrolling feels instant
+const warmAssets = () => {
+  STOPS.slice(1).forEach((s) => { const im = new Image(); im.src = s.img; });
+  ["assets/card/card_front_web_1200x667.webp", "assets/card/card_back_public_web_1200x667.webp"].forEach((u) => {
+    const im = new Image(); im.src = u;
+  });
+};
+if ("requestIdleCallback" in window) requestIdleCallback(warmAssets, { timeout: 1500 });
+else setTimeout(warmAssets, 900);
 
 function tick(now) {
   if (!prefersReduced && !seekLocked) {
