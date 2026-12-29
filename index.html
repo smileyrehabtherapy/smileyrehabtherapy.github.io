@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Smiley Rehab — The Lifelong Bridge | Panchkula &amp; Chandigarh</title>
+  <title>Smiley Rehab — Warm Therapy &amp; Rehabilitation | Panchkula &amp; Chandigarh</title>
   <meta name="description" content="Occupational Therapy, Speech &amp; Language Therapy, Special Education, Behavioural Therapy &amp; ABA, Early Intervention, and Adult &amp; Geriatric Rehabilitation in Panchkula and Chandigarh." />
   <link rel="canonical" href="https://smileyrehabtherapy.github.io/" />
-  <meta name="theme-color" content="#FCF0C1" />
+  <meta name="theme-color" content="#F8F4EA" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -14,21 +14,16 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Smiley Rehab" />
-  <meta property="og:title" content="Smiley Rehab: The Lifelong Bridge" />
-  <meta property="og:description" content="Gentle occupational, speech, learning, behavioural, early intervention, and adult rehabilitation care in Panchkula and Chandigarh." />
+  <meta property="og:title" content="Smiley Rehab — Warm Therapy &amp; Rehabilitation" />
+  <meta property="og:description" content="Guided occupational, speech, learning, behavioural, early intervention, and adult rehabilitation care in Panchkula and Chandigarh." />
   <meta property="og:url" content="https://smileyrehabtherapy.github.io/" />
   <meta property="og:image" content="https://smileyrehabtherapy.github.io/assets/og-preview.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="tokens.css" />
   <link rel="stylesheet" href="styles.css" />
 
+  <script src="vendor/stage_core.js"></script>
   <script type="importmap">
   {
     "imports": {
@@ -37,7 +32,7 @@
   }
   </script>
 
-  <!-- Structured data: email-only public contact (zero phone numbers) -->
+  <!-- Public structured data: email only (no phone numbers published) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,7 +41,6 @@
     "url": "https://smileyrehabtherapy.github.io/",
     "email": "SmileyRehabtherapy@gmail.com",
     "logo": "https://smileyrehabtherapy.github.io/assets/logo-m2.svg",
-    "image": "https://smileyrehabtherapy.github.io/assets/og-preview.png",
     "areaServed": [
       { "@type": "City", "name": "Panchkula" },
       { "@type": "City", "name": "Chandigarh" }
@@ -57,114 +51,126 @@
 <body>
   <div id="track">
     <main class="stage" id="stage">
-      <!-- Single Unified Living WebGL Stage: Sky Shader (Day->Twilight) + Stars + Motes + Orbiting Service Cards + Persistent 3D M2 Bridge & Trio -->
-      <canvas id="gl" aria-label="Interactive 3D Smiley Rehab lifelong bridge orbiting with six therapy disciplines"></canvas>
+      <!-- Layer 1: Three.js WebGL Sunlight Dust Motes & Horizon Glow -->
+      <canvas id="gl-atmos" aria-hidden="true"></canvas>
 
-      <div id="cross" aria-hidden="true"><i>+</i></div>
-      <div id="rule" aria-hidden="true"></div>
+      <!-- Layer 2: Continuous Scroll-Driven Diorama World & Self-Drawing Pastel Ribbon Path -->
+      <div id="world" aria-label="Interactive journey through Smiley Rehab therapy spaces">
+        <svg id="world-ribbons" viewBox="-900 -700 10200 1600" aria-hidden="true">
+          <path id="rib-butter" class="ribbon-path" stroke="#F2CE84" stroke-width="58" stroke-opacity="0.46" />
+          <path id="rib-teal" class="ribbon-path" stroke="#8CC6CC" stroke-width="34" stroke-opacity="0.48" />
+          <path id="rib-coral" class="ribbon-path" stroke="#E99A8D" stroke-width="18" stroke-opacity="0.56" />
+          <path id="rib-draw" class="ribbon-path" stroke="#127391" stroke-width="4" stroke-opacity="0.72" />
+        </svg>
 
-      <!-- Act 1 PURE Hero Words (exact v3p_00_hero.png minimalist purity) -->
-      <div class="hero-words" aria-hidden="true">
-        <div class="hero-word" id="hero-l1">SMILEY</div>
-        <div class="hero-word" id="hero-l2">REHAB</div>
+        <!-- 8 Cohesive 3D Miniature Diorama Stops injected by app.js -->
+        <div id="diorama-layer"></div>
       </div>
 
-      <!-- Act 3 Whisper Symptom Chips (max 3 chips, 2-4 words each) -->
-      <div id="chip-bar" aria-live="polite">
-        <span class="chip-disc" id="chip-disc">01 · Occupational Therapy</span>
-        <div class="chip-row" id="chip-row"></div>
-      </div>
+      <!-- Layer 3: Whisper-Quiet Top Bar -->
+      <header class="hud-top">
+        <a class="brand" href="#top" id="brand-home" aria-label="Smiley Rehab Home">
+          <svg viewBox="0 0 200 150" aria-hidden="true">
+            <path d="M 67 68 A 33 33 0 0 1 133 68" fill="none" stroke="#E08722" stroke-width="10.5" stroke-linecap="round"/>
+            <path d="M 24 88 C 56 130, 128 130, 162 72" fill="none" stroke="#12263A" stroke-width="11.5" stroke-linecap="round"/>
+            <path d="M 52 122 C 80 140, 122 140, 148 122" fill="none" stroke="#127391" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="170" cy="54" r="10.5" fill="#DC6460"/>
+          </svg>
+          <span>Smiley <em>Rehab</em></span>
+        </a>
+        <div class="top-links">
+          <button type="button" class="hud-pill hud-pill-hide-sm" id="sound-btn" aria-pressed="false">Sound off</button>
+          <button type="button" class="hud-pill hud-pill-hide-sm" id="jump-card-btn">Visiting card</button>
+          <a class="hud-cta" href="mailto:SmileyRehabtherapy@gmail.com">Enquire</a>
+        </div>
+      </header>
 
-      <!-- Act 4 Single Clean Grid Heading beneath the lifted M2 crest -->
-      <div id="grid-head">
-        <h2>Six <em>disciplines</em></h2>
-      </div>
+      <!-- Act 00: Hero Headline over Open Sunlit Pavilion Sky -->
+      <section id="hero-ui" aria-label="Welcome to Smiley Rehab">
+        <h1 class="hero-title">Every small milestone,<br />shaped with <em>warmth.</em></h1>
+        <p class="hero-sub">Scroll gently through our six therapy rooms — from a toddler's first clear word to a grandfather's steady step.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn-explore" id="hero-start-btn">Explore therapies</button>
+          <a class="hud-pill" href="mailto:SmileyRehabtherapy@gmail.com">Write to us</a>
+        </div>
+      </section>
 
-      <!-- Act 5 TRANSPARENT Glassmorphism Ending floating DIRECTLY over the continuous WebGL twilight sky & glowing M2 logo -->
-      <section id="ending" aria-label="Begin a conversation and view visiting card">
-        <div class="ending-inner">
-          <div class="end-copy">
-            <span class="end-eyebrow">Panchkula &amp; Chandigarh</span>
-            <h2 class="end-h2">Every <em>quiet effort</em> deserves <em>to be heard.</em></h2>
-            <p class="end-sub">Write whenever you are ready. No rush, just a thoughtful first conversation with our care team.</p>
-
-            <div class="end-team-row">
-              <span class="spec-chip liquid-glass">Dr. Bharti <span>· OT</span></span>
-              <span class="spec-chip liquid-glass">Sonakshi <span>· Speech</span></span>
-              <span class="spec-chip liquid-glass">Yashika Kalra <span>· Special Ed</span></span>
-            </div>
-
-            <div class="end-actions">
-              <a class="lg-btn lg-btn-primary" href="mailto:SmileyRehabtherapy@gmail.com">Begin a Conversation</a>
-              <button class="lg-btn lg-btn-sm liquid-glass" type="button" id="copy-email-btn">Copy email</button>
-            </div>
-            <p class="end-note" id="end-note">SmileyRehabtherapy@gmail.com · Enquiries by email only</p>
-          </div>
-
-          <div class="card-col">
-            <div class="card-perspective">
-              <div class="card-tilt" id="end-card-tilt" title="Click or tap to flip visiting card">
-                <div class="card-inner" id="end-card-inner">
-                  <div class="card-face">
-                    <img src="assets/card/card-wave-front.png" alt="Smiley Rehab visiting card front showing logo, four corner doodles, six services, and clinic email" width="1200" height="667" />
-                  </div>
-                  <div class="card-face card-back">
-                    <img src="assets/card/card-wave-back-public.png" alt="Smiley Rehab visiting card back showing Dr. Bharti, Sonakshi, and Yashika Kalra" width="1200" height="667" />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="card-bar">
-              <span id="end-card-label">Front · Services &amp; email</span>
-              <button class="lg-btn lg-btn-sm liquid-glass" type="button" id="end-flip-btn">Flip card</button>
-            </div>
+      <!-- Acts 01–06: School-Video-Style Top-Left Title + Top-Right Summary & Coral Pill -->
+      <section id="stop-ui" aria-live="polite" aria-label="Active therapy room">
+        <div class="stop-left">
+          <div class="stop-kicker"><span class="dot"></span><span id="stop-num">01 / 06</span></div>
+          <h2 id="stop-title">Occupational Therapy</h2>
+        </div>
+        <div class="stop-right">
+          <p id="stop-desc"></p>
+          <div class="stop-actions">
+            <button type="button" class="btn-explore" id="stop-explore-btn">Explore more</button>
+            <span class="specialist-tag" id="stop-specialist"></span>
           </div>
         </div>
       </section>
 
-      <!-- Whisper-Quiet Minimal HUD (shifts seamlessly navy -> cream with twilight sky) -->
-      <header class="top">
-        <a class="logo" href="#top" aria-label="Smiley Rehab">
-          <svg viewBox="0 0 200 150" aria-hidden="true">
-            <path d="M 67 68 A 33 33 0 0 1 133 68" fill="none" stroke="#E08722" stroke-width="11" stroke-linecap="round"/>
-            <path class="m2-main-stroke" d="M 24 88 C 56 130, 128 130, 162 72" fill="none" stroke="#0C2135" stroke-width="12" stroke-linecap="round"/>
-            <path class="m2-base-stroke" d="M 52 122 C 80 140, 122 140, 148 122" fill="none" stroke="#127391" stroke-width="8.5" stroke-linecap="round"/>
-            <circle cx="170" cy="54" r="10.5" fill="#DC6460"/>
-          </svg>
-          Smiley <span>Rehab</span>
-        </a>
-        <div id="pager" aria-label="Jump to act">
-          <button type="button" class="is-active" title="Bridge">01</button>
-          <button type="button" title="Orbit">02</button>
-          <button type="button" title="Disciplines">03</button>
-          <button type="button" title="All Six">04</button>
-          <button type="button" title="Contact">05</button>
-        </div>
-        <nav class="acts">
-          <button type="button" class="sound-btn" id="sound-btn" title="Toggle subtle chimes">Sound off</button>
-          <a class="nav-cta" href="mailto:SmileyRehabtherapy@gmail.com"><i></i>Begin Journey</a>
-        </nav>
-      </header>
+      <!-- Quiet Symptom Chips beneath Active Diorama -->
+      <div id="stop-chips" aria-hidden="true"></div>
 
-      <footer class="bot">
-        <span>PANCHKULA &amp; CHANDIGARH</span>
-        <div class="mid">OT<s>/</s>SPEECH<s>/</s>SPECIAL ED<s>/</s>ABA<s>/</s>REHAB</div>
-        <button type="button" class="bot-cta" id="bot-cta">SCROLL TO EXPLORE</button>
+      <!-- Act 07: Sunlit Horizon Finale + Interactive Option B Botanical Wave Visiting Card -->
+      <section id="finale-ui" aria-label="Care team and visiting card">
+        <div class="finale-copy">
+          <div class="finale-eyebrow">Panchkula &amp; Chandigarh</div>
+          <h2 class="finale-h2">From first words to <em>steady steps.</em></h2>
+          <p class="finale-sub">Write whenever you are ready. No rush — just a warm, thoughtful first conversation with our team.</p>
+          <div class="finale-team">
+            <span class="team-chip">Bharti <span>· OT</span></span>
+            <span class="team-chip">Sonakshi Singh <span>· Speech</span></span>
+            <span class="team-chip">Yashika Kalra <span>· Special Ed</span></span>
+          </div>
+          <div class="finale-actions">
+            <a class="btn-explore" href="mailto:SmileyRehabtherapy@gmail.com">Begin a Conversation</a>
+            <button type="button" class="hud-pill" id="copy-email-btn">Copy email</button>
+          </div>
+          <p class="finale-note" id="finale-note">SmileyRehabtherapy@gmail.com · Enquiries by email only</p>
+        </div>
+
+        <div class="card-col">
+          <div class="card-perspective">
+            <div class="card-tilt" id="card-tilt" title="Click or tap to flip visiting card">
+              <div class="card-inner" id="card-inner">
+                <div class="card-face">
+                  <img src="assets/card/card_front_web_1200x667.png" alt="Smiley Rehab Botanical Wave visiting card front showing M2 logo, six therapy services, and clinic email" width="1200" height="667" />
+                </div>
+                <div class="card-face card-back">
+                  <img src="assets/card/card_back_public_web_1200x667.png" alt="Smiley Rehab Botanical Wave visiting card back showing Bharti, Sonakshi Singh, and Yashika Kalra" width="1200" height="667" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-bar">
+            <span id="card-label">Front · Services &amp; email</span>
+            <button type="button" class="hud-pill" id="card-flip-btn" style="padding:5px 12px;font-size:11.5px;">Flip card</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Station Scrubber Rail -->
+      <footer class="hud-bot">
+        <span class="loc-note">Panchkula &amp; Chandigarh</span>
+        <nav class="rail" id="rail" aria-label="Jump to therapy stop"></nav>
+        <button type="button" class="scroll-hint" id="next-stop-btn">Scroll to explore →</button>
       </footer>
 
-      <div id="progress-bar" aria-hidden="true"></div>
+      <div id="progress-line" aria-hidden="true"></div>
     </main>
   </div>
 
-  <div id="hover-pill" aria-hidden="true"></div>
-
+  <!-- Service Detail Drawer -->
   <div id="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="dw-title">
     <div class="drawer">
       <div class="drawer-top">
         <span class="drawer-num" id="dw-num">01 / 06</span>
-        <button class="drawer-close" type="button" id="dw-close">Close</button>
+        <button type="button" class="drawer-close" id="dw-close">Close</button>
       </div>
-      <h3 id="dw-title">Service</h3>
+      <div class="drawer-img-wrap"><img id="dw-img" src="" alt="" /></div>
+      <h3 id="dw-title">Therapy</h3>
       <p id="dw-body"></p>
       <div class="drawer-signs" id="dw-signs"></div>
       <div class="drawer-lead" id="dw-lead"></div>

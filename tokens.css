@@ -1,33 +1,79 @@
-/* Smiley Rehab v4: Living Atmospheric 3D World + Velorah Ocean-Navy Liquid-Glass Ending */
+/* Smiley Rehab v2 — Seamless Diorama Journey (matches Option B: Botanical Wave) */
+@font-face {
+  font-family: "Fraunces";
+  src: url("assets/fonts/Fraunces_normal_600.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("assets/fonts/Fraunces_normal_700.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("assets/fonts/Fraunces_italic_500.ttf") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("assets/fonts/Fraunces_italic_600.ttf") format("truetype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("assets/fonts/PlusJakartaSans_normal_500.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("assets/fonts/PlusJakartaSans_normal_600.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("assets/fonts/PlusJakartaSans_normal_700.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  /* Day World Palette (matches her organic-wave card) */
+  /* Palette — synced pixel-exact to diorama backdrop (#F8F4EA) & Option B card */
+  --bg-canvas: #f8f4ea;
   --bg-butter: #fcf0c1;
-  --bg-cream: #fffbf0;
-  --ink-navy: #0c2135;
+  --bg-cream: #fffdf7;
+  --ink-navy: #12263a;
   --ink-teal: #127391;
   --ink-muted: #4b6175;
   --sun: #e08722;
-  --sun-bright: #f5ba28;
+  --sun-soft: #f2cf84;
   --coral: #cc5e58;
-  --coral-dot: #dc6460;
+  --coral-deep: #b84d47;
+  --coral-soft: #e99a8d;
+  --mist: #8cc6cc;
 
-  /* Velorah Ocean-Navy Finale Tokens (HSL) */
-  --background: 201 100% 13%;        /* #002b42 deep ocean navy */
-  --foreground: 0 0% 100%;
-  --muted-foreground: 240 4% 66%;    /* subtle muted contrast words */
-  --primary: 0 0% 100%;
-  --primary-foreground: 0 0% 4%;
-  --border: 0 0% 18%;
+  /* Lines & Surfaces */
+  --line-soft: rgba(18, 38, 58, 0.12);
+  --line-coral: rgba(204, 94, 88, 0.34);
+  --surface-glass: rgba(255, 253, 247, 0.82);
 
   /* Typography */
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-brand: "Fredoka", "Inter", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  /* Hairlines */
-  --line-dark: rgba(12, 33, 53, 0.16);
-  --line-coral: rgba(204, 94, 88, 0.6);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion (aa-animation-skill asymmetric settle) */
+  --ease-out-silk: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-flip: cubic-bezier(0.32, 0.72, 0, 1);
 }
